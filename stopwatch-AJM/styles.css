@@ -1,0 +1,288 @@
+/* ══════════════════════════════════════════
+   Reset & custom properties
+══════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --display-bg   : #E8E8F5;
+  --border-color : #111;
+  --border-w     : 7px;
+  --radius-lg    : 26px;
+  --radius-btn   : 22px;
+  --green        : #1ac81a;
+  --red          : #e41010;
+  --body-bg      : #eeeef2;
+  --font-digits  : 'Helvetica Neue', 'Helvetica', 'Arial Narrow', 'Arial', sans-serif;
+}
+
+/* ══════════════════════════════════════════
+   Page layout
+══════════════════════════════════════════ */
+body {
+  font-family: var(--font-digits);
+  background: var(--body-bg);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px 56px;
+}
+
+h1 {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #111;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+/* ══════════════════════════════════════════
+   Widget
+══════════════════════════════════════════ */
+.widget {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 36px;
+}
+
+.widget + .widget {
+  border-top: 3px solid #c0c0ca;
+  padding-top: 36px;
+}
+
+/* ══════════════════════════════════════════
+   Display panel
+══════════════════════════════════════════ */
+.display {
+  position: relative;
+  background: var(--display-bg);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  /* extra bottom padding for the ms badge */
+  padding: clamp(14px, 3vw, 24px) clamp(16px, 4vw, 40px) clamp(36px, 6vw, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* prevent layout collapse at small sizes */
+  min-height: clamp(96px, 22vw, 190px);
+  color: #111;
+  /* smooth color transition on countdown finish */
+  transition: color 0.25s ease;
+  /* subtle inset shadow for depth */
+  box-shadow: inset 0 2px 8px rgba(80,80,160,0.08), 0 4px 18px rgba(0,0,0,0.10);
+}
+
+/* ── Main digits row ── */
+.time-main {
+  display: flex;
+  align-items: center;
+}
+
+.digits {
+  font-size: clamp(48px, 13vw, 108px);
+  font-weight: 200;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  /* inherit red/default from .display */
+  color: inherit;
+  /* prevent text selection during fast clicks */
+  user-select: none;
+}
+
+/* ── Separator: two stacked square dots ── */
+.sep {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(5px, 1.2vw, 12px);
+  margin: 0 clamp(3px, 0.6vw, 9px);
+  flex-shrink: 0;
+}
+
+.sep::before,
+.sep::after {
+  content: '';
+  display: block;
+  width: clamp(7px, 1.3vw, 13px);
+  height: clamp(7px, 1.3vw, 13px);
+  /* currentColor so dots turn red with the rest on countdown finish */
+  background: currentColor;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Milliseconds badge ── */
+.ms {
+  position: absolute;
+  bottom: clamp(10px, 1.8vw, 16px);
+  right: clamp(14px, 3vw, 30px);
+  font-size: clamp(12px, 2vw, 19px);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  line-height: 1;
+  user-select: none;
+  letter-spacing: 0.04em;
+}
+
+/* ══════════════════════════════════════════
+   Buttons
+══════════════════════════════════════════ */
+.controls {
+  display: flex;
+  gap: clamp(14px, 3vw, 28px);
+}
+
+.btn {
+  flex: 1;
+  padding: clamp(14px, 2.8vw, 22px) 8px;
+  font-size: clamp(1.05rem, 2.8vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #111;
+  background: transparent;
+  border: 6px solid var(--border-color);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: filter 0.08s ease, transform 0.08s ease, box-shadow 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.btn:not(:disabled):hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.20);
+}
+
+.btn:not(:disabled):active {
+  filter: brightness(0.88);
+  transform: scale(0.97);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-green { background: var(--green); }
+.btn-red   { background: var(--red);   }
+
+/* ══════════════════════════════════════════
+   Countdown inputs
+══════════════════════════════════════════ */
+.inputs-row {
+  display: flex;
+  gap: clamp(10px, 2.5vw, 24px);
+  justify-content: center;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 160px;
+}
+
+.input-group label {
+  font-size: clamp(0.65rem, 1.6vw, 0.85rem);
+  font-weight: 800;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.input-group input[type='number'] {
+  width: 100%;
+  padding: clamp(8px, 1.5vw, 14px) 8px;
+  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  border: 5px solid var(--border-color);
+  border-radius: 16px;
+  background: #fff;
+  color: #111;
+  /* hide browser spin arrows */
+  -moz-appearance: textfield;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.input-group input[type='number']::-webkit-outer-spin-button,
+.input-group input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-group input[type='number']:focus:not(:disabled) {
+  border-color: #5050c8;
+  box-shadow: 0 0 0 3px rgba(80,80,200,0.18);
+}
+
+.input-group input[type='number']:disabled {
+  background: #dddde8;
+  color: #777;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ══════════════════════════════════════════
+   Responsive — mobile (≤ 480 px)
+══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  :root {
+    --border-w  : 5px;
+    --radius-lg : 18px;
+    --radius-btn: 16px;
+  }
+
+  body {
+    padding: 20px 12px 40px;
+  }
+
+  h1 {
+    margin-bottom: 22px;
+  }
+
+  .widget {
+    gap: 16px;
+    padding-bottom: 26px;
+  }
+
+  .widget + .widget {
+    padding-top: 26px;
+  }
+
+  .display {
+    box-shadow: inset 0 1px 4px rgba(80,80,160,0.07), 0 2px 8px rgba(0,0,0,0.09);
+  }
+
+  .btn {
+    border-width: 4px;
+  }
+
+  .controls {
+    gap: 12px;
+  }
+
+  .input-group input[type='number'] {
+    border-width: 4px;
+    border-radius: 12px;
+  }
+}
